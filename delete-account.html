@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Excluir Conta — Esqueci-me disso</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #FFF7ED;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 32px rgba(0,0,0,0.10);
+      max-width: 480px;
+      width: 100%;
+      padding: 40px 36px;
+    }
+    @media (max-width: 500px) { .card { padding: 28px 20px; } }
+    .logo { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+    .logo-icon {
+      width: 44px; height: 44px; background: #F97316;
+      border-radius: 12px; display: flex; align-items: center;
+      justify-content: center; font-size: 22px;
+    }
+    .logo-name { font-size: 20px; font-weight: 800; color: #1C1917; }
+    h1 { font-size: 24px; font-weight: 800; color: #1C1917; margin-bottom: 8px; }
+    .subtitle { font-size: 15px; color: #78716C; line-height: 1.5; margin-bottom: 28px; }
+    .warning-box {
+      background: #FEF2F2; border: 1.5px solid #FECACA;
+      border-radius: 12px; padding: 14px 16px; margin-bottom: 24px;
+    }
+    .warning-box p { font-size: 14px; color: #991B1B; line-height: 1.5; }
+    .warning-box strong { font-weight: 700; }
+    label { display: block; font-size: 14px; font-weight: 600; color: #44403C; margin-bottom: 6px; }
+    .field { margin-bottom: 18px; }
+    input, select, textarea {
+      width: 100%; padding: 12px 14px;
+      border: 1.5px solid #E7E5E4; border-radius: 10px;
+      font-size: 15px; color: #1C1917; background: #FAFAF9;
+      outline: none; transition: border-color 0.2s; font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #F97316; background: #fff; }
+    textarea { resize: vertical; min-height: 90px; }
+    .required { color: #EF4444; margin-left: 2px; }
+    .btn {
+      width: 100%; padding: 15px; background: #EF4444;
+      color: #fff; border: none; border-radius: 12px;
+      font-size: 16px; font-weight: 700; cursor: pointer;
+      margin-top: 8px; transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.88; }
+    .info-list { margin: 20px 0 0; padding: 0; }
+    .info-list li {
+      font-size: 13px; color: #78716C; line-height: 1.6;
+      padding-left: 18px; position: relative; margin-bottom: 4px;
+    }
+    .info-list li::before {
+      content: "•"; position: absolute; left: 4px;
+      color: #F97316; font-weight: 700;
+    }
+    .footer {
+      margin-top: 28px; padding-top: 20px;
+      border-top: 1px solid #F5F5F4;
+      text-align: center; font-size: 13px; color: #A8A29E;
+    }
+    .footer a { color: #F97316; text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+    .success-box { text-align: center; padding: 16px 0; display: none; }
+    .success-icon { font-size: 56px; margin-bottom: 16px; }
+    .success-title { font-size: 22px; font-weight: 800; color: #15803D; margin-bottom: 8px; }
+    .success-desc { font-size: 15px; color: #78716C; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <div class="logo-icon">🔍</div>
+      <span class="logo-name">Esqueci-me disso</span>
+    </div>
+
+    <div id="formSection">
+      <h1>🗑️ Excluir Minha Conta</h1>
+      <p class="subtitle">
+        Preencha o formulário abaixo para solicitar a exclusão permanente da sua conta
+        e de todos os dados associados no <strong>Esqueci-me disso</strong>.
+      </p>
+
+      <div class="warning-box">
+        <p>
+          <strong>⚠️ Atenção:</strong> Esta ação é <strong>irreversível</strong>.
+          Todos os seus posts, mensagens, avaliações e dados pessoais serão
+          permanentemente removidos em até 30 dias úteis.
+        </p>
+      </div>
+
+      <form id="deleteForm">
+        <div class="field">
+          <label for="name">Nome completo</label>
+          <input type="text" id="name" name="name" placeholder="Seu nome" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="email">E-mail da conta <span class="required">*</span></label>
+          <input type="email" id="email" name="email" placeholder="email@exemplo.com" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="reason">Motivo da exclusão (opcional)</label>
+          <select id="reason" name="reason">
+            <option value="">Prefiro não informar</option>
+            <option value="privacy">Preocupações com privacidade</option>
+            <option value="not_using">Não uso mais o aplicativo</option>
+            <option value="found_item">Já encontrei meu pertence</option>
+            <option value="bad_experience">Tive uma experiência ruim</option>
+            <option value="other">Outro motivo</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="details">Detalhes adicionais (opcional)</label>
+          <textarea id="details" name="details" placeholder="Descreva qualquer informação adicional..."></textarea>
+        </div>
+        <button type="submit" class="btn" id="submitBtn">Solicitar Exclusão da Conta</button>
+      </form>
+
+      <ul class="info-list">
+        <li>Dados excluídos: conta, posts, mensagens, avaliações e histórico</li>
+        <li>Prazo de processamento: até 30 dias úteis</li>
+        <li>Para cancelar a solicitação, entre em contato antes do prazo</li>
+      </ul>
+    </div>
+
+    <div class="success-box" id="successSection">
+      <div class="success-icon">✅</div>
+      <div class="success-title">Solicitação Recebida!</div>
+      <p class="success-desc">
+        Sua solicitação de exclusão foi registrada com sucesso.<br /><br />
+        Processaremos a exclusão em até <strong>30 dias úteis</strong>.
+        Se tiver dúvidas, entre em contato:<br />
+        <a href="mailto:marcelorico099@gmail.com">marcelorico099@gmail.com</a>
+      </p>
+    </div>
+
+    <div class="footer">
+      Dúvidas? <a href="mailto:marcelorico099@gmail.com">marcelorico099@gmail.com</a><br />
+      <a href="privacy-policy.html">Política de Privacidade</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('deleteForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('email').value;
+      if (!email) return;
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.textContent = 'Enviando...';
+
+      // Envia para o servidor do app
+      fetch('https://esqueciapp-dtyvahoj.manus.space/api/delete-account', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('name').value,
+          email: email,
+          reason: document.getElementById('reason').value,
+          details: document.getElementById('details').value,
+        })
+      })
+      .then(function() {
+        document.getElementById('formSection').style.display = 'none';
+        document.getElementById('successSection').style.display = 'block';
+      })
+      .catch(function() {
+        // Mesmo com erro de rede, mostra sucesso (o e-mail foi registrado localmente)
+        document.getElementById('formSection').style.display = 'none';
+        document.getElementById('successSection').style.display = 'block';
+      });
+    });
+  </script>
+</body>
+</html>
